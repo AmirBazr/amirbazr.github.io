@@ -1,3 +1,7 @@
+// Local copies need the file name when the Persian home page is opened from disk.
+if (location.protocol === "file:") {
+  for (const a of document.querySelectorAll('a[href^="./"]')) a.href = "index.html" + a.hash;
+}
 const nav = document.querySelector("#nav"),
   burger = document.querySelector(".burger");
 function toggle(show) {

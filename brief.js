@@ -1,3 +1,6 @@
+if (location.protocol === "file:") {
+  for (const a of document.querySelectorAll('a[href^="./"]')) a.href = "index.html" + a.hash;
+}
 const en = document.documentElement.lang === "en";
 const $ = (id) => document.getElementById(id);
 const english = {
