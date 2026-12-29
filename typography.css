@@ -1,0 +1,302 @@
+/* Local open fonts. Edit these tokens to replace typography across the six pages. */
+@font-face {
+  font-family: Estedad;
+  src: url("assets/Estedad.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+2000-206F, U+FB50-FDFF, U+FE70-FEFF, U+0020-0040, U+00A0-00BF;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("assets/Manrope.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("assets/Inter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --fa: Estedad, Inter, Tahoma, sans-serif;
+  --en: Inter, Estedad, Arial, sans-serif;
+  --title-en: Manrope, Inter, Estedad, Arial, sans-serif;
+  --text-font: var(--en);
+  --heading-font: var(--title-en);
+  --text-weight: 410;
+  --heading-weight: 740;
+  --heading-spacing: -0.036em;
+  --body-leading: 1.72;
+}
+html:lang(fa) {
+  --text-font: var(--fa);
+  --heading-font: var(--fa);
+  --heading-weight: 790;
+  --text-weight: 435;
+  --heading-spacing: normal;
+  --body-leading: 2.05;
+}
+html[dir="rtl"] {
+  direction: rtl;
+}
+html[dir="ltr"] {
+  direction: ltr;
+}
+body {
+  font-family: var(--text-font);
+  font-synthesis: none;
+  font-kerning: normal;
+  font-weight: var(--text-weight);
+  line-height: var(--body-leading);
+  text-align: start;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--heading-font);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-spacing);
+}
+bdi,
+[dir="auto"],
+body [dir="ltr"],
+body [dir="rtl"] {
+  unicode-bidi: isolate;
+}
+body :lang(en):is(bdi, a, span),
+body [lang="en"],
+html[lang="fa"] .language {
+  font-family: var(--en);
+}
+body [lang="fa"],
+html[lang="en"] .language {
+  font-family: var(--fa);
+  letter-spacing: normal;
+}
+html[dir="rtl"]
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    time,
+    small,
+    p,
+    li,
+    label,
+    textarea,
+    .intro,
+    .label,
+    .muted,
+    .notes,
+    .copy,
+    .inside,
+    .about,
+    .jobs,
+    .edu,
+    .sub,
+    #out
+  ) {
+  text-align: right;
+  letter-spacing: normal;
+}
+html[dir="rtl"] :is(.jobs li, .copy, .notes a, .actions, .edu, .social, nav, .intro, .inside, .resume main) {
+  direction: rtl;
+}
+html[dir="rtl"] :is(.social a, .tech-stack bdi) {
+  direction: ltr;
+  font-family: var(--en);
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] .language {
+  direction: ltr;
+}
+html[dir="rtl"] .btn {
+  direction: rtl;
+}
+html[dir="rtl"] .intro h1 {
+  font-size: clamp(2.6rem, 4.7vw, 4.5rem);
+  line-height: 1.55;
+  font-weight: 855;
+  margin: 15px 0 11px;
+}
+html[dir="rtl"] .intro p {
+  font-weight: 435;
+  line-height: 2.08;
+  max-width: 29em;
+  font-size: clamp(1.05rem, 1.38vw, 1.22rem);
+}
+html[dir="rtl"] .label {
+  font-weight: 640;
+}
+html[dir="rtl"] .social {
+  justify-content: flex-start;
+}
+html[dir="rtl"] .notes small {
+  padding-inline-start: 8px;
+}
+html[dir="rtl"] .copy h3 {
+  font-weight: 740;
+}
+html[dir="rtl"] .resume h1 {
+  line-height: 1.7;
+}
+html[dir="rtl"] .resume .jobs time {
+  font-variant-numeric: tabular-nums;
+}
+html[dir="ltr"] .intro h1 {
+  font-weight: 770;
+  letter-spacing: -0.057em;
+  line-height: 1.07;
+  font-size: clamp(3.2rem, 5.45vw, 5.15rem);
+  margin-block: 17px 20px;
+}
+html[dir="ltr"] h3 {
+  letter-spacing: -0.027em;
+}
+html[dir="ltr"] .intro p {
+  font-size: clamp(1.05rem, 1.4vw, 1.21rem);
+  line-height: 1.73;
+  font-weight: 410;
+  letter-spacing: -0.01em;
+  max-width: 29em;
+}
+html[dir="ltr"] .label {
+  font-size: 0.84rem;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+  font-weight: 630;
+}
+html[dir="ltr"] .btn,
+html[dir="ltr"] .more,
+html[dir="ltr"] nav a {
+  letter-spacing: -0.015em;
+}
+html[dir="ltr"] nav a {
+  font-size: 0.95rem;
+}
+html[dir="ltr"] .jobs time {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.94rem;
+}
+html[dir="ltr"] h2 {
+  line-height: 1.25;
+}
+html[dir="ltr"] .copy h3 {
+  line-height: 1.32;
+}
+.intro p {
+  text-wrap: balance;
+}
+:where(p, h1, h2, h3, small, .muted, li, textarea) {
+  overflow-wrap: anywhere;
+}
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6em;
+  align-items: baseline;
+}
+.tech-stack bdi {
+  direction: ltr;
+  font-family: var(--en);
+}
+@media (max-width: 1080px) {
+  html[dir="ltr"] nav a {
+    font-size: 0.88rem;
+  }
+  html[dir="rtl"] nav a {
+    font-size: 0.93rem;
+  }
+  html[dir="rtl"] .copy h3 {
+    font-size: 20px;
+  }
+  html[dir="rtl"] .btn {
+    font-size: 0.96rem;
+  }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  html[dir="rtl"] .intro h1 {
+    font-size: 4.85vw;
+  }
+  html[dir="ltr"] .intro h1 {
+    font-size: 5.7vw;
+  }
+  html .intro .btn {
+    padding-inline: 16px;
+  }
+  html[dir="rtl"] .intro p,
+  html[dir="ltr"] .intro p {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 900px) {
+  html[dir="rtl"] .notes small {
+    padding-inline-start: 0;
+  }
+}
+@media (max-width: 700px) {
+  html[dir="rtl"] .intro {
+    width: 100%;
+    max-width: 465px;
+  }
+  html[dir="rtl"] .intro :is(.label, .actions, .social) {
+    justify-content: flex-start;
+  }
+  html[dir="rtl"] .intro .label {
+    font-size: 0.87rem;
+  }
+  html[dir="rtl"] .intro .label:after {
+    display: none;
+  }
+  html[dir="rtl"] .intro h1 {
+    font-size: clamp(1.8rem, 8.85vw, 2.95rem);
+    margin-block: 10px 6px;
+  }
+  html[dir="rtl"] .intro p {
+    font-size: 1rem;
+    line-height: 2;
+  }
+  html[dir="rtl"] .intro .social {
+    gap: 25px;
+  }
+  html[dir="ltr"] .intro h1 {
+    font-size: clamp(2.4rem, 10vw, 3.8rem);
+    margin-block: 12px;
+  }
+  html[dir="ltr"] .intro p {
+    font-size: 1rem;
+    line-height: 1.66;
+  }
+  html[dir="ltr"] .intro .label {
+    font-size: 0.73rem;
+    letter-spacing: 0.08em;
+  }
+  html[dir="ltr"] .btn {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  html[dir="rtl"] .btn {
+    font-size: 0.875rem;
+  }
+}
+@media print {
+  html[dir="ltr"] .resume .jobs time {
+    font-size: 9pt;
+  }
+  .resume .jobs li {
+    padding-block: 12px;
+  }
+  html[dir="rtl"] .resume {
+    line-height: 1.7;
+  }
+  html[dir="rtl"] .resume .jobs li {
+    padding-block: 10px;
+  }
+}
