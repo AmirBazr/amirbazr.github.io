@@ -1229,3 +1229,193 @@ html[dir="ltr"] #contact {
 .inside .row {
   gap: 12px;
 }
+
+/* Bilingual work samples, teaching record and printable résumé. */
+@media (min-width: 901px) {
+  .bar #nav {
+    position: static;
+    transform: none;
+    gap: clamp(15px, 2vw, 34px);
+    margin-inline: auto;
+  }
+  .bar { gap: 16px; }
+}
+@media (max-width: 900px) {
+  #nav.open { max-height: calc(100dvh - var(--head)); overflow-y: auto; }
+}
+html[dir] .intro .label {
+  text-wrap: balance;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: clamp(.86rem, 1.2vw, 1.03rem);
+}
+.intro .label::before { flex: none; }
+.supplement { margin-top: clamp(38px, 5vw, 76px); }
+.project-list,
+.degrees {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  column-gap: clamp(24px,4.4vw,68px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.project-list li,
+.degrees > div,
+.competencies > div {
+  display: flex;
+  border-top: 1px solid var(--edge);
+  padding-block: 20px;
+  gap: 18px;
+}
+.project-list p,
+.degrees p,
+.sessions p,
+.competencies {
+  font-size: 1rem;
+  margin-top: 5px;
+}
+.project-list .ico {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+  margin-top: 3px;
+}
+.extra-projects { margin-top: 22px; }
+.extra-projects h3,
+.sessions h3,
+.offers h3 { font-size: 1.16rem; }
+.jobs .period,
+.duration,
+.training-heading span,
+.offers h3 span {
+  font-size: .93rem;
+  font-weight: 560;
+  color: var(--accent);
+}
+.jobs .period { text-wrap: balance; }
+#teaching.section { padding-bottom: 0; }
+.sessions { list-style: none; padding: 0; margin: 0; }
+.sessions li {
+  border-top: 1px solid var(--edge);
+  display: grid;
+  grid-template-columns: 18% 33% 1fr;
+  align-items: start;
+  gap: 18px;
+  padding: 24px 0;
+}
+.duration strong,
+.resume .duration strong {
+  display: block;
+  color: var(--paper);
+  font-size: 1rem;
+  margin-top: 3px;
+}
+.sessions li > p { margin-top: 0; }
+.sessions p.host { color: var(--accent); }
+.webinar {
+  padding-top: 16px;
+  border-top: 1px solid var(--edge);
+}
+.webinar a,
+.cv-domain { color: var(--accent); }
+.webinar a { text-decoration: underline; text-underline-offset: .23em; }
+.offers { margin-top: 32px; border-block: 1px solid var(--edge); }
+.offers summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 650;
+  padding: 19px 0;
+  gap: 18px;
+  list-style: none;
+}
+.offers summary::-webkit-details-marker { display: none; }
+.offers summary::after { content: "+"; color: var(--accent); font: 450 1.6rem var(--en); }
+.offers[open] summary::after { content: "−"; }
+.offers summary:focus-visible { outline: 2px solid var(--accent); }
+.resume .row { flex-wrap: wrap; }
+.edu .cv-files { margin-inline-start: auto; display: grid; gap: 4px; }
+.edu .cv-files a { margin-inline-start: 0; }
+.edu .cv-files .cv-file-link { color: var(--accent); font-size: .92rem; }
+@media (max-width: 700px) {
+  .edu .cv-files { margin-inline-start: 0; }
+}
+
+.resume .actions { gap: 20px; }
+.resume .cv-download { gap: 8px; font-size: .96rem; min-height: 46px; padding: 9px 16px; }
+.resume .cv-role { display: block; margin: 3px 0 12px; }
+.resume .cv-bio { max-width: 82ch; }
+.degrees > div { display: block; }
+.resume .degrees p { margin-top: 1px; }
+.resume .sessions li { padding-block: 18px; }
+.training-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 24px;
+  flex-wrap: wrap;
+}
+.print-byline { display: none; }
+.competencies { margin-bottom: 0; }
+.competencies > div { padding-block: 13px; }
+.competencies dt { width: 20%; flex: none; font-weight: 650; }
+.competencies dd { color: var(--muted); margin: 0; text-align: left; font-family: var(--en); }
+@media screen and (max-width: 900px) {
+  .sessions li { grid-template-columns: 26% 1fr; gap: 8px; }
+  .sessions li > p { grid-column: 2; }
+}
+@media screen and (max-width: 700px) {
+  .project-list, .degrees, .sessions li { grid-template-columns: 1fr; }
+  .sessions li > p { grid-column: 1; }
+  .duration { display: flex; gap: 18px; justify-content: space-between; align-items: baseline; }
+  .duration strong, .resume .duration strong { margin: 0; }
+  .training-heading { display: block; margin-bottom: 14px; }
+  .resume .training-heading h2 { margin-bottom: 2px; }
+  .resume .actions { gap: 14px; }
+  .resume .actions .more { font-size: .9rem; }
+  .resume .actions .btn { font-size: .86rem; padding: 8px 12px; }
+  .competencies > div { display: block; }
+  .competencies dt { width: auto; margin-bottom: 6px; }
+}
+@media print {
+  html:has(.resume) { color-scheme: light; background: #fff; }
+  html[dir] .resume { font-size: 10pt; line-height: 1.48; }
+  html[dir="rtl"] .resume { line-height: 1.7; }
+  .resume .container { max-width: none; }
+  .resume .row { display: none; }
+  .resume .social { gap: 18px; margin: 9px 0 18px; }
+  .resume .cv-bio { max-width: none; }
+  .resume .cv-role { margin-bottom: 6px; font-size: 11pt; }
+  .resume h2 { font-size: 14pt; margin: 18px 0 8px; }
+  .resume .jobs li,
+  .resume .sessions li {
+    grid-template-columns: 17% 29% 1fr;
+    gap: 12px;
+    break-inside: avoid;
+    padding: 13px 0;
+  }
+  .resume .jobs li p, .resume .sessions li p { margin-top: 0; }
+  .resume h3, .resume .jobs h3 { font-size: 10.8pt; line-height: 1.45; }
+  .resume .sessions p, .resume .jobs li p, .resume .project-list p,
+  .resume .degrees p, .resume .webinar { font-size: 9.8pt; }
+  .resume .period { text-wrap: pretty; }
+  .resume .jobs strong, .resume .duration strong, .resume .period,
+  .resume .duration, .resume .training-heading span { font-size: 9pt; }
+  .resume .cv-next { break-before: page; }
+  .print-byline {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 10pt;
+    color: var(--muted);
+  }
+  .resume .sessions li { padding-block: 8px; }
+  .resume .webinar { margin: 0; padding-top: 8px; }
+  .resume .project-list, .resume .degrees { column-gap: 26px; }
+  .resume .project-list li { padding-block: 8px; break-inside: avoid; }
+  .resume .project-list p { margin-top: 3px; }
+  .resume .competencies { font-size: 9pt; line-height: 1.45; }
+  .resume .competencies > div { padding-block: 6px; break-inside: avoid; }
+}
